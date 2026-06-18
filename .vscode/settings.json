@@ -1,0 +1,7 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}
