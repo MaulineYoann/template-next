@@ -1,21 +1,31 @@
-import { Button } from "@/components/ui/button";
+import { TemplateDemo } from "@/components/template-demo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center py-10">
-      <div className="flex flex-col items-center justify-center gap-10">
-        <div className="absolute top-4 right-4">
-          <ThemeToggle />
+    <main className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-muted-foreground text-sm font-medium">Personal starter</p>
+          <h1 className="mt-2 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+            Template Next
+          </h1>
+          <p className="text-muted-foreground mt-4 max-w-2xl text-base sm:text-lg">
+            A clean Next.js 16 base with React, TypeScript, Tailwind CSS 4, accessible UI
+            primitives, dark mode, tests and CI. Start from a working product shell, not a blank
+            page.
+          </p>
         </div>
-        <h1 className="text-center text-3xl font-bold">New project next.js</h1>
-        <div className="space-x-5">
-          <Button variant="outline">principal</Button>
-          <Button variant="secondary">Button Secondary</Button>
-          <Button variant="destructive">Danger</Button>
-          <Button variant="ghost">Ghost</Button>
-        </div>
+        <ThemeToggle />
+      </header>
+
+      <div className="mt-10">
+        <TemplateDemo />
       </div>
+
+      <footer className="text-muted-foreground mt-auto pt-10 text-sm">
+        Built as a reusable front-end starting point. Replace this demo with your product.
+      </footer>
     </main>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { ThemeProvider } from "./components/theme-provider";
+import { env } from "./lib/env";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Template Next.js",
-  description: "Next.js 15, Tailwind v4, Shadcn & Dark Mode",
+  metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
+  title: "Template Next — Next.js 16 starter",
+  description:
+    "Personal Next.js 16 starter with React, TypeScript, Tailwind CSS 4, shadcn/ui primitives, dark mode, tests and CI.",
 };
 
 export default function RootLayout({
@@ -26,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fr"
+      lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
