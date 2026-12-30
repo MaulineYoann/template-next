@@ -1,18 +1,37 @@
 import { z } from "zod";
 
-const envSchema = z.object({
-  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
+/**
+ * Public environment variables only. Anything read here is shipped to the
+ * browser, so never add secrets to this file. Server-only variables live in
+ * `env.server.ts`.
+ */
+const publicEnvSchema = z.object({
+  NEXT_PUBLIC_APP_URL: z
+    .string()
+    .trim()
+    .optional()
+    .transform((value) => (value ? value : undefined))
+    .pipe(z.string().url().default("http://localhost:3000")),
 });
 
-const parsed = envSchema.safeParse({
-  NODE_ENV: process.env.NODE_ENV,
-  NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
-});
-
-if (!parsed.success) {
-  console.error("Invalid environment variables:", parsed.error.format());
-  throw new Error("Invalid environment variables");
+export function parsePublicEnv(input: { NEXT_PUBLIC_APP_URL?: string }) {
+  const parsed = publicEnvSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid public environment variables: ${parsed.error.issues
+        .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+        .join("; ")}`
+    );
+  }
+  return parsed.data;
 }
 
-export const env = parsed.data;
+const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+
+if (process.env.NODE_ENV === "production" && !rawAppUrl) {
+  console.warn(
+    "[env] NEXT_PUBLIC_APP_URL is not set in production. Metadata URLs will fall back to http://localhost:3000. Set it to your public origin."
+  );
+}
+
+export const env = parsePublicEnv({ NEXT_PUBLIC_APP_URL: rawAppUrl });
