@@ -14,7 +14,8 @@ export function ThemeToggle() {
       type="button"
       variant="outline"
       size="icon"
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={isDark ? "Passer en thème clair" : "Passer en thème sombre"}
+      className="relative"
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />

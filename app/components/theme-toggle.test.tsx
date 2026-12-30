@@ -21,7 +21,7 @@ describe("ThemeToggle", () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
 
-    await user.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    await user.click(screen.getByRole("button", { name: "Passer en thème clair" }));
 
     expect(setTheme).toHaveBeenCalledWith("light");
   });
@@ -31,7 +31,7 @@ describe("ThemeToggle", () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
 
-    await user.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    await user.click(screen.getByRole("button", { name: "Passer en thème sombre" }));
 
     expect(setTheme).toHaveBeenCalledWith("dark");
   });
