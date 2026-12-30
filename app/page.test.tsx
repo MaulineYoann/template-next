@@ -12,7 +12,10 @@ describe("Home", () => {
     render(<Home />);
 
     expect(screen.getByRole("heading", { name: "Template Next" })).toBeInTheDocument();
-    expect(screen.getByText(/clean Next.js 16 base/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
+    expect(screen.getByText(/base Next.js 16 propre/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voir les exemples" })).toHaveAttribute(
+      "href",
+      "/exemples"
+    );
   });
 });
